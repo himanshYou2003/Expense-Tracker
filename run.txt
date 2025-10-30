@@ -1,0 +1,5 @@
+# Compile all Java files
+javac -d bin src/model/*.java src/repository/*.java src/service/*.java src/utils/*.java src/Main.java
+
+# Run the application
+java -cp bin Main
