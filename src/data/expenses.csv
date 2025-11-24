@@ -1,0 +1,5 @@
+id,description,amount,category_id,date,payment_method
+678e87f4-60c0-4fb7-8fce-6c5f99b162bc,kurkure,20.0,1f5e8d35-5963-4f0b-b018-a710f3258c1a,2025-11-24,Cash
+67e55a39-373e-47ae-afdc-a164e7ea7267,travelled to moon,7.92E7,555b14ae-e28e-474c-8c66-77a90dfe497a,2025-12-24,
+3ab920fe-b3de-483d-8faa-e409d325d43e,petrol,6000.0,a8e07ad2-086f-4f32-926b-50b5c6de2a05,2025-11-24,UPI
+4e7df1ef-7eb2-4b1c-81a0-f38e127efbc3,dinner date,6000.0,a8e07ad2-086f-4f32-926b-50b5c6de2a05,2025-10-24,UPI

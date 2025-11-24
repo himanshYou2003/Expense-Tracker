@@ -120,7 +120,7 @@ public class Main {
         } else {
             System.out.println("\n=== ALL EXPENSES ===");
             expenses.forEach(System.out::println);
-            System.out.printf("\nTotal Expenses: $%.2f\n", expenseService.getTotalExpenses());
+            System.out.printf("\nTotal Expenses: ₹%.2f\n", expenseService.getTotalExpenses());
         }
     }
 
@@ -187,7 +187,7 @@ public class Main {
                 expenses.forEach(System.out::println);
                 
                 double total = expenses.stream().mapToDouble(Expense::getAmount).sum();
-                System.out.printf("\nTotal for %s: $%.2f\n", categoryName, total);
+                System.out.printf("\nTotal for %s: ₹%.2f\n", categoryName, total);
             }
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
@@ -346,10 +346,10 @@ public class Main {
         } else {
             System.out.println("\n=== CATEGORY-WISE SUMMARY ===");
             summary.forEach((category, amount) -> 
-                System.out.printf("%s: $%.2f\n", category.getName(), amount));
+                System.out.printf("%s: ₹%.2f\n", category.getName(), amount));
             
             double total = summary.values().stream().mapToDouble(Double::doubleValue).sum();
-            System.out.printf("\nGrand Total: $%.2f\n", total);
+            System.out.printf("\nGrand Total: ₹%.2f\n", total);
         }
     }
 
@@ -362,7 +362,7 @@ public class Main {
 
         try {
             double monthlyExpense = expenseService.getMonthlyExpense(year, month);
-            System.out.printf("\nMonthly Expense for %d-%02d: $%.2f\n", year, month, monthlyExpense);
+            System.out.printf("\nMonthly Expense for %d-%02d: ₹%.2f\n", year, month, monthlyExpense);
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -384,7 +384,7 @@ public class Main {
                 expenses.forEach(System.out::println);
                 
                 double total = expenses.stream().mapToDouble(Expense::getAmount).sum();
-                System.out.printf("\nTotal for period: $%.2f\n", total);
+                System.out.printf("\nTotal for period: ₹%.2f\n", total);
             }
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
@@ -398,9 +398,9 @@ public class Main {
         double currentMonthExpense = expenseService.getCurrentMonthExpense();
         double currentYearExpense = expenseService.getCurrentYearExpense();
         
-        System.out.printf("Total Expenses: $%.2f\n", totalExpenses);
-        System.out.printf("Current Month Expense: $%.2f\n", currentMonthExpense);
-        System.out.printf("Current Year Expense: $%.2f\n", currentYearExpense);
+        System.out.printf("Total Expenses: ₹%.2f\n", totalExpenses);
+        System.out.printf("Current Month Expense: ₹%.2f\n", currentMonthExpense);
+        System.out.printf("Current Year Expense: ₹%.2f\n", currentYearExpense);
         
         // Show top categories
         Map<Category, Double> categorySummary = expenseService.getCategoryWiseSummary();
@@ -410,7 +410,7 @@ public class Main {
                 .sorted((a, b) -> Double.compare(b.getValue(), a.getValue()))
                 .limit(3)
                 .forEach(entry -> 
-                    System.out.printf("  %s: $%.2f\n", entry.getKey().getName(), entry.getValue()));
+                    System.out.printf("  %s: ₹%.2f\n", entry.getKey().getName(), entry.getValue()));
         }
         
         // Show recent expenses
@@ -422,7 +422,7 @@ public class Main {
         if (!recentExpenses.isEmpty()) {
             System.out.println("\nRecent Expenses:");
             recentExpenses.forEach(expense -> 
-                System.out.printf("  %s: $%.2f (%s)\n", 
+                System.out.printf("  %s: ₹%.2f (%s)\n", 
                     expense.getDescription(), 
                     expense.getAmount(), 
                     expense.getDate()));
